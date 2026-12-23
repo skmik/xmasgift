@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift One 🎄💕</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(-45deg, #1b0b24, #281026, #132229, #241236);
+            background-size: 400% 400%;
+            animation: gradientBG 14s ease infinite;
+            color: #f8e8f2;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .garland {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 54px;
+            z-index: 2;
+            pointer-events: none;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            padding: 0 4%;
+        }
+
+        .garland::before {
+            content: "";
+            position: absolute;
+            top: 6px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255, 225, 150, 0.25);
+        }
+
+        .garland-bulb {
+            position: relative;
+            top: 8px;
+            width: 11px;
+            height: 16px;
+            border-radius: 50%;
+            animation: garlandCycle 2.4s infinite ease-in-out;
+        }
+
+        .garland-bulb:nth-child(even) {
+            top: 16px;
+            animation-delay: 0.6s;
+        }
+
+        .garland-bulb:nth-child(3n) {
+            animation-delay: 1.2s;
+        }
+
+        @keyframes garlandCycle {
+            0%   { background: #ff4d6d; box-shadow: 0 4px 12px rgba(255, 77, 109, 0.7); }
+            25%  { background: #ffd166; box-shadow: 0 4px 12px rgba(255, 209, 102, 0.7); }
+            50%  { background: #2ec4b6; box-shadow: 0 4px 12px rgba(46, 196, 182, 0.7); }
+            75%  { background: #64dfdf; box-shadow: 0 4px 12px rgba(100, 223, 223, 0.7); }
+            100% { background: #ff4d6d; box-shadow: 0 4px 12px rgba(255, 77, 109, 0.7); }
+        }
+
+        .floating-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-hearts span {
+            position: absolute;
+            bottom: -40px;
+            font-size: 26px;
+            opacity: 0.42;
+            animation: floatUp linear infinite;
+        }
+
+        .floating-hearts span:nth-child(1) { left: 6%; animation-duration: 13s; }
+        .floating-hearts span:nth-child(2) { left: 28%; animation-duration: 16s; animation-delay: 2s; }
+        .floating-hearts span:nth-child(3) { left: 52%; animation-duration: 14s; animation-delay: 4s; }
+        .floating-hearts span:nth-child(4) { left: 76%; animation-duration: 12s; animation-delay: 1s; }
+        .floating-hearts span:nth-child(5) { left: 92%; animation-duration: 15s; animation-delay: 3s; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.48; }
+            85% { opacity: 0.48; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        h1 {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            margin: 62px 20px 10px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(32px, 6vw, 54px);
+            color: #ffe3ee;
+            text-shadow: 0 5px 18px rgba(0, 0, 0, 0.55), 0 0 16px rgba(255, 209, 102, 0.25);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subtitle {
+            text-align: center;
+            margin: 0 20px 38px;
+            font-size: 16px;
+            opacity: .75;
+        }
+
+        .gallery {
+            position: relative;
+            z-index: 1;
+            width: min(1020px, 92%);
+            margin: 0 auto 45px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 38px 30px;
+        }
+
+        .photo {
+            position: relative;
+            background: #24132e;
+            padding: 12px 12px 46px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(255, 214, 102, 0.42);
+            font-family: 'Caveat', cursive;
+            font-size: 24px;
+            text-align: center;
+            color: #ffe8f2;
+            box-shadow:
+                0 14px 32px rgba(0, 0, 0, 0.45),
+                0 4px 10px rgba(0, 0, 0, 0.25);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+            cursor: pointer;
+            opacity: 0;
+            animation: polaroidIn 0.7s ease forwards;
+        }
+
+        .photo::before {
+            content: "🎄";
+            position: absolute;
+            top: -11px;
+            left: 14px;
+            font-size: 18px;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
+        }
+
+        .photo img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            transition: transform 0.4s ease;
+        }
+
+        @keyframes polaroidIn {
+            from { opacity: 0; scale: 0.88; translate: 0 25px; }
+            to { opacity: 1; scale: 1; translate: 0 0; }
+        }
+
+        .photo:nth-child(1) { transform: rotate(-4deg); animation-delay: 0.08s; }
+        .photo:nth-child(2) { transform: rotate(3deg) translateY(8px); animation-delay: 0.16s; }
+        .photo:nth-child(3) { transform: rotate(-2deg); animation-delay: 0.24s; }
+        .photo:nth-child(4) { transform: rotate(5deg) translateY(-5px); animation-delay: 0.32s; }
+        .photo:nth-child(5) { transform: rotate(-4deg) translateY(10px); animation-delay: 0.40s; }
+        .photo:nth-child(6) { transform: rotate(3deg); animation-delay: 0.48s; }
+        .photo:nth-child(7) { transform: rotate(-3deg); animation-delay: 0.56s; }
+        .photo:nth-child(8) { transform: rotate(4deg) translateY(8px); animation-delay: 0.64s; }
+        .photo:nth-child(9) { transform: rotate(-5deg); animation-delay: 0.72s; }
+
+        .photo:hover {
+            transform: rotate(0deg) scale(1.08) translateY(-10px);
+            z-index: 5;
+            box-shadow:
+                0 28px 55px rgba(0, 0, 0, 0.6),
+                0 0 18px rgba(255, 209, 102, 0.35);
+        }
+
+        .photo::after {
+            content: "❄️";
+            position: absolute;
+            right: 12px;
+            bottom: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 20px;
+            opacity: .85;
+            transition: transform 0.3s ease;
+        }
+
+        .photo:hover::after {
+            content: "🌟";
+            transform: scale(1.25);
+        }
+
+        .back {
+            position: relative;
+            z-index: 1;
+            display: block;
+            margin: 20px auto 55px;
+            padding: 14px 36px;
+            border: 2px solid rgba(255, 214, 102, 0.55);
+            border-radius: 50px;
+            background: linear-gradient(135deg, #c9184a, #800f2f);
+            color: white;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+
+        .back:hover {
+            transform: translateY(-3px) scale(1.07);
+            box-shadow: 0 14px 32px rgba(255, 77, 109, 0.4);
+        }
+
+        @media (max-width: 700px) {
+            h1 { margin-top: 52px; }
+            .subtitle { margin-bottom: 24px; }
+            .gallery {
+                width: 90%;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px 16px;
+            }
+            .photo {
+                padding: 8px 8px 34px;
+                font-size: 20px;
+            }
+            .photo::after {
+                font-size: 17px;
+                right: 8px;
+                bottom: 5px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .gallery { gap: 18px 12px; }
+            .photo { padding: 6px 6px 28px; font-size: 18px; }
+            .photo:hover { transform: rotate(0deg) scale(1.04); }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="garland" aria-hidden="true">
+        <span class="garland-bulb"></span>
+        <span class="garland-bulb"></span>
+        <span class="garland-bulb"></span>
+        <span class="garland-bulb"></span>
+        <span class="garland-bulb"></span>
+        <span class="garland-bulb"></span>
+        <span class="garland-bulb"></span>
+        <span class="garland-bulb"></span>
+    </div>
+
+    <div class="floating-hearts">
+        <span>❄️</span><span>🎄</span><span>✨</span><span>🎁</span><span>🕯️</span>
+    </div>
+
+    <h1>Nasze zdjecia 🎄📸💕</h1>
+
+    <p class="subtitle"></p>
+
+    <div class="gallery">
+        <div class="photo">
+            <img src="p2.jpg" alt="Zdjęcie 2"> :3
+        </div>
+        <div class="photo">
+            <img src="p3.jpg" alt="Zdjęcie 3"> first date!!!
+        </div>
+        <div class="photo">
+            <img src="p4.jpg" alt="Zdjęcie 4"> slodziak
+        </div>
+        <div class="photo">
+            <img src="p5.jpg" alt="Zdjęcie 5"> moje ulubione :^
+        </div>
+        <div class="photo">
+            <img src="p6.jpg" alt="Zdjęcie 6"> Hihihi
+        </div>
+        <div class="photo">
+            <img src="p7.jpg" alt="Zdjęcie 7"> SWAGG
+        </div>
+        <div class="photo">
+            <img src="p8.jpg" alt="Zdjęcie 8"> RAHH :3
+        </div>
+        <div class="photo">
+            <img src="p9.jpg" alt="Zdjęcie 9"> Mój słodki emosik
+        </div>
+        <div class="photo">
+            <img src="p10.jpg" alt="Zdjęcie 10"> A to ja :p
+        </div>
+        <div class="photo">
+            <img src="p11.jpg" alt="Zdjęcie 11"> kusiii
+        </div>
+        <div class="photo">
+            <img src="p12.jpg" alt="Zdjęcie 12"> GRRR
+        </div>
+    </div>
+
+    <button class="back" onclick="location.href='hihi.html'">
+        Wróć
+    </button>
+</body>
+</html>
